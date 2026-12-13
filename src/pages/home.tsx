@@ -17,6 +17,7 @@ import { templates } from '@/data/templates';
 
 // Components
 import { RegistryCard } from '@/components/registry/registry-card';
+import { TalentPopup } from '@/components/landing/talent-popup';
 import { DashboardCard } from '@/components/registry/dashboard-card';
 import { ComponentCategoryCard } from '@/components/registry/component-category-card';
 
@@ -268,6 +269,8 @@ export default function HomePage() {
         <div className="mt-auto">
           <DashboardFooter />
         </div>
+
+        <TalentPopup />
 
         {/* Modals */}
         <Suspense fallback={null}>
