@@ -1,4 +1,5 @@
 import { cn } from "@/lib/utils";
+import { trackEvent } from "@/lib/analytics";
 
 // Other free products from the team, shown in the top scrolling strip and the sidebar.
 export const products = [
@@ -18,6 +19,13 @@ export const products = [
   },
 ];
 
+// Talent call-out shown only in the top strip (not in the sidebar's free apps list).
+const talentItem = {
+  name: "Xocket Data Labs",
+  tagline: "join as talent and earn up to $100/hour training frontier AI",
+  href: "https://experts.fynolabs.si",
+};
+
 // Repeat the list so one track is always wider than the viewport
 const REPEAT = 4;
 
@@ -27,8 +35,25 @@ function Track({ hidden }: { hidden?: boolean }) {
       aria-hidden={hidden}
       className="animate-products-marquee flex shrink-0 items-center group-hover:[animation-play-state:paused] motion-reduce:animate-none"
     >
-      {Array.from({ length: REPEAT }).flatMap((_, i) =>
-        products.map((p) => (
+      {Array.from({ length: REPEAT }).flatMap((_, i) => [
+        <li key={`${i}-talent`} className="px-8">
+          <a
+            href={talentItem.href}
+            target="_blank"
+            rel="noopener"
+            tabIndex={hidden || i > 0 ? -1 : undefined}
+            onClick={() => trackEvent("talent_banner_click", {})}
+            className="flex items-center gap-2 hover:underline"
+          >
+            <span className="rounded-full bg-black px-2 py-0.5 text-[11px] font-semibold text-primary">
+              Hiring
+            </span>
+            <span>
+              <span className="font-semibold">{talentItem.name}</span> – {talentItem.tagline}
+            </span>
+          </a>
+        </li>,
+        ...products.map((p) => (
           <li key={`${i}-${p.name}`} className="px-8">
             <a
               href={p.href}
@@ -50,7 +75,7 @@ function Track({ hidden }: { hidden?: boolean }) {
             </a>
           </li>
         )),
-      )}
+      ])}
     </ul>
   );
 }
