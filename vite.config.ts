@@ -7,6 +7,7 @@ import { parse as parseYaml } from 'yaml';
 import mdx from '@mdx-js/rollup';
 import remarkFrontmatter from 'remark-frontmatter';
 import remarkMdxFrontmatter from 'remark-mdx-frontmatter';
+import vibegarden from 'vibegarden/vite';
 
 function manualChunks(id: string) {
   if (!id.includes('node_modules')) {
@@ -124,6 +125,7 @@ export default defineConfig({
     },
     react(),
     tailwindcss(),
+    vibegarden(),
   ],
   resolve: {
     alias: {

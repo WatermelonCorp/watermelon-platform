@@ -111,6 +111,7 @@
     "remark-mdx-frontmatter": "^6.0.0",
     "typescript": "~6.0.3",
     "typescript-eslint": "^8.70.1",
+    "vibegarden": "^0.6.24",
     "vite": "^8.3.1",
     "yaml": "2.9.0"
   },
